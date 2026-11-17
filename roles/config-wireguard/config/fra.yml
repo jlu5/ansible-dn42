@@ -963,3 +963,17 @@ wg_peers:
     mp_bgp: true
     extended_next_hop: true
   wg_mtu: 1376
+
+- name: dn42-nedifinita
+  port: 20454
+  remote: yukisino0.nedifinita.com:31080
+  wg_pubkey: pCTgngczpFgIDbZzfxtz6tiaiFo59b2GbeJEEc21mA0=
+  peer_v4: null
+  peer_v6: fe80::454
+  bgp:
+    asn: 4242420454
+    ipv4: true
+    ipv6: true
+    mp_bgp: true
+    extended_next_hop: true
+  wg_mtu: 1360
