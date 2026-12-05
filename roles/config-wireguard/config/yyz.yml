@@ -479,3 +479,16 @@ wg_peers:
     ipv6: true
     mp_bgp: true
     extended_next_hop: true
+
+- name: dn42-joaoadao
+  port: 22235
+  remote: beach200.dynu.net:22007
+  wg_pubkey: C+d40pcI6TPlBp8lZuTMjMWpSIhHGgN42mlQqoNIYAI=
+  peer_v4: null
+  peer_v6: fe80::be7:78d2:9708:e933
+  bgp:
+    asn: 4242422235
+    ipv4: true
+    ipv6: true
+    mp_bgp: true
+    extended_next_hop: true
