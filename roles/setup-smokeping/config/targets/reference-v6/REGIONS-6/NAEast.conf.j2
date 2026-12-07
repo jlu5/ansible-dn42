@@ -8,17 +8,11 @@ menu = [CA/ON] Free Range Cloud
 title = [CA/ON] Free Range Cloud - Toronto, ON, Canada [2602:fed2:fa0:41::1]
 host = 2602:fed2:fa0:41::1
 
-{% if not smokeping_lite %}
-++ linode-tor
-menu = [CA/ON] Linode
-title = [CA/ON] Linode - Toronto, ON, Canada [speedtest.tor1.linode.com]
-host = speedtest.toronto1.linode.com
-{% endif %}
 
-++ rogers-east
+++ rogers-east_0
 menu = [CA/ON] Rogers
-title = [CA/ON] Rogers - Toronto, ON, Canada [sttorontowireless.rogers.com]
-host = sttorontowireless.rogers.com
+title = [CA/ON] Rogers - Toronto, ON, Canada [sttoronto.rogers.com]
+host = sttoronto.rogers.com
 
 {% if not smokeping_lite %}
 ++ smarthost-tor
@@ -53,11 +47,6 @@ menu = [CA/QC] LeaseWeb
 title = [CA/QC] LeaseWeb - Montreal, QC, CA [debian.mirror.iweb.ca]
 host = debian.mirror.iweb.ca
 
-++ rogers-qc
-menu = [CA/QC] Rogers
-title = [CA/QC] Rogers - Montreal, QC, Canada [stmontrealwireless.rogers.com]
-host = stmontrealwireless.rogers.com
-
 ++ servarica
 menu = [CA/QC] ServaRICA
 title = [CA/QC] ServaRICA - Montreal, QC, Canada [ping.servarica.com]
@@ -67,11 +56,6 @@ host = ping.servarica.com
 menu = [US/OH] Linveo
 title = [US/OH] Linveo - Columbus, OH, US [2602:f953:6:1::a]
 host = 2602:f953:6:1::a
-
-++ smarthost-oh
-menu = [US/OH] SmartHost @ Microtronix
-title = [US/OH] SmartHost @ Microtronix - Ottoville, OH, US [2606:6680:47:1::43b3:1c5a]
-host = 2606:6680:47:1::43b3:1c5a
 {% endif %}
 
 ++ buyvm-nyc
@@ -84,17 +68,12 @@ host = speedtest.ny.buyvm.net
 menu = [US/NY] Clouvider
 title = [US/NY] Clouvider - New York City, NY, US [nyc.mirrors.clouvider.net]
 host = nyc.mirrors.clouvider.net
-
-++ fourplex
-menu = [US/NY] Fourplex
-title = [US/NY] Fourplex Telecom - New York City, NY, US [2602:f6f6:1::6]
-host = 2602:f6f6:1::6
 {% endif %}
 
-++ hosthatch-ny_0
+++ hosthatch-ny_1
 menu = [US/NY] HostHatch
-title = [US/NY] HostHatch - New York City, NY, US [2605:4840:2::1]
-host = 2605:4840:2::1
+title = [US/NY] HostHatch - New York City, NY, US [2605:4840:2:2aec::1]
+host = 2605:4840:2:2aec::1
 
 ++ reliablesite-ny
 menu = [US/NY] ReliableSite
@@ -127,11 +106,6 @@ menu = [US/NJ] Hosteroid
 title = [US/NJ] Hosteroid @ Atlantic Metro - Secaucus, NJ, US [2001:1980:e00c::246:1]
 host = 2001:1980:e00c::246:1
 {% endif %}
-
-++ linode-nj
-menu = [US/NJ] Linode
-title = [US/NJ] Linode - Newark, NJ, US [speedtest.newark.linode.com]
-host = speedtest.newark.linode.com
 
 ++ vultr-nj
 menu = [US/NJ] Vultr
