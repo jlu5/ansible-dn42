@@ -1,5 +1,5 @@
 - name: Setup splash site for dn42 routers
-  hosts: dn42routers
+  hosts: dn42routers:anycast_recursors
   become: yes
   roles:
     - name: upload-splash-site
