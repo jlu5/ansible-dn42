@@ -6,6 +6,13 @@ wg_peers:
   local_v4: 169.254.108.76/31
   peer_v6: fe80::364a:e89c:f980:6b2f
 
+- name: igp-yvrlab2
+  port: 19998
+  wg_pubkey: tY1RKIZelqFkxaG0Z08I9UoWpwJM9IzkPBdZ5aqBh14=
+  peer_v4: null
+  local_v4: 169.254.108.20/31
+  peer_v6: fe80::b58d:5128:865e:96a1/64
+
 - name: cl-roam
   local_v4: 172.22.108.105/29
   local_v6_multi:
@@ -20,6 +27,8 @@ wg_peers:
     wg_allowedips: "172.22.108.107/32,fd86:bad:11b7:35:2::3/128"
   - wg_pubkey: sRb50rOrqjbYvnYol8KlgXdd7LZ1LfKvCFlGNeohsVo=
     wg_allowedips: "172.22.108.108/32,fd86:bad:11b7:35:2::4/128"
+  - wg_pubkey: sNMuWZVZUr2TkjyVVuhNTMnANZQfRX5TCUtaxu4PZm8=
+    wg_allowedips: "172.22.108.109/32,fd86:bad:11b7:35:2::5/128"
   peer_v6: null
   allow_clearnet: true
 
