@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% set _site_name = "myip.dn42" %}
+<title>{{ _site_name }}</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="http://{{ dns_domain }}/style.css" rel="stylesheet">
+<script src="http://{{ dns_domain }}/connection-info.js"></script>
+</head>
+
+<body onload="getConnectionInfo()">
+<div class="main">
+    <h1>{{ _site_name }}</h1>
+<p class="largefont">
+    This instance is hosted by <a href="http://{{ dns_domain }}">{{ network_name }}</a> (AS{{ ownas }}).
+</p>
+    <hr>
+{% include 'connection-info.j2' %}
+</div>
+{% include 'footer.j2' %}
+</body>
+</html>

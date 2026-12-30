@@ -21,13 +21,6 @@ server {
     server_name {{ dns_domain }};
     server_name *.{{ dns_domain }};
 
-{# Listen on all dummy interfaces #}
-{% for iface, options in dummy_interfaces.items() %}
-{% for ip in options.ip4 + options.ip6 %}
-    server_name {{ ip | ansible.utils.ipaddr('address') | ansible.utils.ipwrap }};
-{% endfor %}
-{% endfor %}
-
 {{ dn42_splash_common() }}
 
     location = /smokeping/ {
@@ -67,6 +60,14 @@ server {
     server_name myip.dn42;
     server_name *.myip.dn42;
 
+{# Use shared services splash for all anycast service IPs #}
+{# We do not want to serve /nodes, /peering, etc. here as it's misleading #}
+{% for iface, options in dummy_interfaces.items() %}
+{% for ip in options.ip4 + options.ip6 %}
+    server_name {{ ip | ansible.utils.ipaddr('address') | ansible.utils.ipwrap }};
+{% endfor %}
+{% endfor %}
+
 {{ dn42_splash_common() }}
 
     # myip.dn42 endpoints (JSON + raw)
@@ -83,9 +84,8 @@ server {
         return 200 '$remote_addr\n';
     }
 
-    {# TODO: move this to a different root #}
     location / {
-        root {{ automation_root_dir }}/splash;
-        index index-myip.html;
+        root {{ automation_root_dir }}/splash-myip;
+        index index.html;
     }
 }

@@ -18,6 +18,26 @@
     with_fileglob:
       - "{{ playbook_dir }}/web/*.*.j2"
 
+- name: Upload myip.dn42 (shared services) splash
+  block:
+  - name: Create splash page folder
+    file:
+      path: "{{ automation_root_dir }}/splash-myip"
+      state: directory
+
+  - name: Upload splash page files
+    copy:
+      src: "{{ item }}"
+      dest: "{{ automation_root_dir }}/splash-myip/"
+    loop: "{{ lookup('ansible.builtin.fileglob', 'web-myip/*.*', wantlist=True) | reject('search', '\\.j2$') | list }}"
+
+  - name: Template splash page files
+    template:
+      src: "{{ item }}"
+      dest: "{{ automation_root_dir }}/splash-myip/{{ item | basename | regex_replace('\\.j2$', '')}}"
+    with_fileglob:
+      - "{{ playbook_dir }}/web-myip/*.*.j2"
+
 - name: Configure splash page for dn42 in nginx
   include_role:
     name: apps_nginx
